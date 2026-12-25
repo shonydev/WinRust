@@ -210,6 +210,8 @@ pub(super) unsafe fn buttons_rows() -> Vec<Row> {
     };
     rows.extend([
         toggle(t!("Представление задач", "Task View", ja: "タスク ビュー", pt: "Visão de Tarefas", zh: "任务视图", es: "Vista de tareas", de: "Aufgabenansicht", fr: "Affichage des tâches", tr: "Görev Görünümü", tw: "工作檢視", ko: "작업 보기", uk: "Подання завдань"), crate::opt(Opt::NoTaskView) == 0, tb(|| flip(Opt::NoTaskView))),
+        toggle(t!("Botón Inicio", "Start button", es: "Botón Inicio", pt: "Botão Iniciar", zh: "开始按钮", tw: "開始按鈕"), crate::opt(Opt::NoStart) == 0, tb(|| flip(Opt::NoStart))),
+        toggle(t!("Iconos de la bandeja", "Notification-area app icons", es: "Iconos del área de notificación", pt: "Ícones da área de notificação", zh: "通知区域应用图标", tw: "通知區域應用程式圖示"), crate::opt(Opt::NoTray) == 0, tb(|| flip(Opt::NoTray))),
         toggle(t!("Кнопки перезагрузки и выключения", "Restart and shut down buttons", ja: "再起動とシャットダウンのボタン", pt: "Botões de reiniciar e desligar", zh: "重启和关机按钮", es: "Botones de reiniciar y apagar", de: "Schaltflächen für Neustart und Herunterfahren", fr: "Boutons Redémarrer et Arrêter", tr: "Yeniden başlat ve kapat düğmeleri", tw: "重新啟動與關機按鈕", ko: "다시 시작 및 종료 버튼", uk: "Кнопки перезавантаження та вимкнення"), crate::power_shown(), tb(|| crate::set_power_shown(!crate::power_shown()))),
         {
             let orders = [[POW_R, POW_H, POW_S], [POW_R, POW_S, POW_H], [POW_H, POW_R, POW_S], [POW_H, POW_S, POW_R], [POW_S, POW_H, POW_R], [POW_S, POW_R, POW_H]];
