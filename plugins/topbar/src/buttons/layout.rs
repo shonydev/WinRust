@@ -146,7 +146,7 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
         if vert() { by <= 0 } else { bx <= 0 }
     };
     let slot = |i| {
-        let key = slot(i);
+        let key = slot_key(i, lead_keys(), opt(Opt::StartFirst) != 0, sl);
         if key == 0 && opt(Opt::NoStart) != 0 { NONE } else { key }
     };
     let first = || slot(0);
