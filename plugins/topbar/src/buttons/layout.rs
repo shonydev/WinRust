@@ -131,7 +131,7 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
         }
     } else if sl {
         if x < l.start_x + l.bw {
-            return 0; // Start reaches all the way to the screen corner
+            return if opt(Opt::NoStart) != 0 { NONE } else { 0 }; // Start reaches all the way to the screen corner
         }
         if gear && x >= l.gear_x && x < l.gear_x + sc(GEAR_X.1) {
             return GEAR;
@@ -145,7 +145,11 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
         let (bx, by) = bar_pos();
         if vert() { by <= 0 } else { bx <= 0 }
     };
-    let first = || slot_key(0, lead_keys(), opt(Opt::StartFirst) != 0, sl);
+    let slot = |i| {
+        let key = slot_key(i, lead_keys(), opt(Opt::StartFirst) != 0, sl);
+        if key == 0 && opt(Opt::NoStart) != 0 { NONE } else { key }
+    };
+    let first = || slot(0);
     if x >= l.clock.1 {
         // in Win7 the clock's right padding is the show-desktop strip itself (layout() left room for it)
         return if mac_dock() { NONE } else { SHOWDESK };
@@ -194,9 +198,9 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
             return if corner { first() } else { NONE };
         }
         let step = (l.bw + l.gap).max(1);
-        let slot = d / step;
-        if slot < lead_n {
-            return if d % step >= l.bw { NONE } else { slot_key(slot, lead_keys(), opt(Opt::StartFirst) != 0, sl) };
+        let slot_index = d / step;
+        if slot_index < lead_n {
+            return if d % step >= l.bw { NONE } else { slot(slot_index) };
         }
         for i in 1..l.btn_x.len() {
             let bx = l.btn_x[i];

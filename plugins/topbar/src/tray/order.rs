@@ -70,7 +70,7 @@ fn kept(icon: &TIcon, shown: &[String], all: bool) -> bool {
 
 /// Indices into TAPPS of the icons kept on the bar; the rest live in the chevron flyout ("every icon" keeps none there).
 pub(crate) fn bar_idx() -> Vec<usize> {
-    if second::hides().tray {
+    if opt(Opt::NoTray) != 0 || second::hides().tray {
         return Vec::new();
     }
     with_tray(|t, shown, all| {
@@ -126,12 +126,12 @@ pub(crate) fn windows_promoted() -> Option<Vec<String>> {
 }
 /// True when the chevron has something to show: at least one tray icon lives only in its flyout.
 pub(crate) fn chevron_shown() -> bool {
-    !second::hides().tray && with_tray(|icons, shown, all| !all && icons.iter().any(|x| !x.hidden && !kept(x, shown, all)))
+    opt(Opt::NoTray) == 0 && !second::hides().tray && with_tray(|icons, shown, all| !all && icons.iter().any(|x| !x.hidden && !kept(x, shown, all)))
 }
 
 /// Bar slots of the tray: the icons kept on the bar, plus the chevron when it is shown.
 pub(crate) fn tray_count() -> usize {
-    if second::hides().tray { return 0; } // as `bar_idx`: the slots of icons this dock does not draw would stay as a clickable gap
+    if opt(Opt::NoTray) != 0 || second::hides().tray { return 0; } // as `bar_idx`: the slots of icons this dock does not draw would stay as a clickable gap
     // Layout needs only the slot count. Leave both saved orders untouched.
     with_tray(|icons, shown, all| {
         let mut count = 0;
