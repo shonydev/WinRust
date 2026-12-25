@@ -131,7 +131,7 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
         }
     } else if sl {
         if x < l.start_x + l.bw {
-            return 0; // Start reaches all the way to the screen corner
+            return if opt(Opt::NoStart) != 0 { NONE } else { 0 }; // Start reaches all the way to the screen corner
         }
         if gear && x >= l.gear_x && x < l.gear_x + sc(GEAR_X.1) {
             return GEAR;
@@ -145,7 +145,7 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
         let (bx, by) = bar_pos();
         if vert() { by <= 0 } else { bx <= 0 }
     };
-    let first = || slot_key(0, lead_keys(), opt(Opt::StartFirst) != 0, sl);
+    let first = || if opt(Opt::NoStart) != 0 { NONE } else { slot_key(0, lead_keys(), opt(Opt::StartFirst) != 0, sl) };
     if x >= l.clock.1 {
         // in Win7 the clock's right padding is the show-desktop strip itself (layout() left room for it)
         return if mac_dock() { NONE } else { SHOWDESK };
