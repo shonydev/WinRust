@@ -1,4 +1,5 @@
 # Builds and tests pushes to main and the minimal-dock feature branch, plus pull requests.
+# A push to feat/minimal-dock-primary-cleanup is used to produce downloadable test artifacts.
 name: build
 on:
   push:
