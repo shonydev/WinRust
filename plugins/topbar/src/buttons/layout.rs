@@ -198,9 +198,9 @@ pub(crate) unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
             return if corner { first() } else { NONE };
         }
         let step = (l.bw + l.gap).max(1);
-        let slot = d / step;
-        if slot < lead_n {
-            return if d % step >= l.bw { NONE } else { slot(slot) };
+        let slot_index = d / step;
+        if slot_index < lead_n {
+            return if d % step >= l.bw { NONE } else { slot(slot_index) };
         }
         for i in 1..l.btn_x.len() {
             let bx = l.btn_x[i];
