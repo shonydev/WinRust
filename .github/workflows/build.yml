@@ -1,8 +1,8 @@
-# Builds and tests pushes to main and pull requests. Only pushes to main retain the installer artifact.
+# Builds and tests pushes to main and the minimal-dock feature branch, plus pull requests.
 name: build
 on:
   push:
-    branches: [main]
+    branches: [main, feat/minimal-dock-primary-cleanup]
   pull_request:
 
 permissions:
